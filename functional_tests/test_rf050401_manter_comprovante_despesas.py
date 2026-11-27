@@ -17,98 +17,113 @@ Autor: Bianca Rodrigues Bandeira
 # 🟢 [FP] - FLUXO PRINCIPAL
 # ---------------------------------------------------------------
 
-# Pré-condição: o tesoureiro está autenticado e existe a conta a pagar
-# "Conta de energia da sede", parcela 1, não removida nem cancelada. O
-# pagamento da despesa é feito fora da plataforma.
+# Pré-condição: o  tesoureiro está autenticado e existe a conta a pagar "Conta de energia da sede", 
+# com a parcela 1 não removida nem cancelada. 
+# O pagamento da despesa foi realizado fora da plataforma.
 
-# O ator acessa a parcela 1 da conta a pagar e escolhe a opção de anexar
-# comprovante.
+# 1 - O ator acessa a página de contas a pagar, localiza a 
+# conta "Conta de energia da sede" e seleciona a parcela 1.
 
-# O sistema exibe o formulário com os campos:
-# - Parcela (já identificada)
-# - Arquivo (obrigatório)
-# - Nome do arquivo (obrigatório)
-# - Observações (opcional)
-# - Opção "Salvar"
+# 2 - O sistema exibe os dados da parcela e as opções disponíveis, incluindo a opção de anexar comprovante.
 
-# O ator seleciona o arquivo "fatura_energia.pdf", informa o nome "Fatura de
-# energia - novembro" e a observação "Pago via boleto" e seleciona "Salvar".
-# [A2] [A3]
+# 3 - O ator seleciona a opção de anexar comprovante.
 
-# O sistema valida os dados e registra o comprovante com o status
+# 4 - O sistema exibe o formulário com os campos:
+    # - Parcela (já identificada)
+    # - Arquivo (obrigatório)
+    # - Nome do arquivo (obrigatório)
+    # - Observações (opcional)
+    # - Opção "Salvar"
+
+# 5 - O ator seleciona o arquivo "fatura_energia.pdf", informa o nome "Fatura de
+# energia - novembro" e a observação "Pago via boleto" e seleciona "Salvar". [A4] [A5]
+
+# 6 - O sistema valida os dados e registra o comprovante com o status
 # "Aprovado", sem passar por análise. [RN2]
 
-# O sistema registra o comprovante como sustentação do pagamento. [RN3]
+# 7 - O sistema registra o comprovante como sustentação do pagamento. [RN3]
 
-# O sistema atualiza a parcela com o status "Paga" e exibe uma mensagem de
+# 8 - O sistema atualiza a parcela com o status "Paga" e exibe uma mensagem de
 # sucesso.
 
 # ---------------------------------------------------------------
 # 🟠 [A1] - CONSULTAR 
-# O ator acessa a conta e visualiza a listagem de comprovantes.
 
-# O sistema exibe o comprovante, identificando a parcela e a data de envio, com o status "Aprovado".
+# 1 - O ator acessa a página de contas a pagar.
 
-# O ator abre o comprovante e o sistema exibe o arquivo.
+# 2 - O sistema exibe a listagem das contas a pagar da cooperativa, 
+# apresentando suas respectivas parcelas e os comprovantes associados a cada parcela, quando existirem.
+
+# 3 - O ator localiza a conta "Conta de energia da sede" e 
+# identifica a parcela 1 e o comprovante "Fatura de energia - novembro".
+
+# 4 - O sistema apresenta os dados do comprovante, incluindo o nome, a data de envio e o status "Aprovado".
+
+# 5 - O ator seleciona o comprovante para visualizá-lo.
+
+# 6 - O sistema exibe o arquivo "fatura_energia.pdf".
 
 # ---------------------------------------------------------------
-# 🟠 [A2] - SUBSTITUIR 
-# O ator seleciona o comprovante e escolhe a opção de substituir.
+# 🟠 [A2] - SUBSTITUIR
+# 1 - O ator executa o [A1] e escolhe a opção de substituir.
 
-# O ator troca o arquivo por "fatura_energia_v2.pdf" e altera o nome e as
+# 2 - O sistema exibe o formulário preenchido com os dados atuais do comprovante.
+
+# 3 - O ator troca o arquivo por "fatura_energia_v2.pdf" e altera o nome e as
 # observações e seleciona "Salvar".
 
-# O sistema valida e salva a alteração.
+# 4 - O sistema valida e salva as alterações no comprovante.
 
-# O ator consulta o comprovante e verifica os novos dados.
+# 5 - O ator consulta o comprovante e verifica os novos dados.
 
 # ---------------------------------------------------------------
-# 🟠 [A3] - REMOVER 
-# O ator solicita a remoção do comprovante que sustenta o pagamento da
+# 🟠 [A3] - REMOVER
+# 1 - O ator executa o [A1] e solicita a remoção do comprovante que sustenta o pagamento da
 # despesa.
 
-# O sistema pede a confirmação da remoção.
+# 2 - O sistema pede a confirmação da remoção.
 
-# O ator confirma.
+# 3 - O ator confirma.
 
-# O sistema remove logicamente o comprovante. [RN4]
+# 4 - O sistema remove logicamente o comprovante. [RN4]
 
-# O ator acessa a listagem e verifica que o comprovante não aparece.
-
+# 5 - O ator acessa a listagem e verifica que o comprovante não aparece.
 
 # ---------------------------------------------------------------
 # 🟠 [A4] - PARCELA REMOVIDA OU CANCELADA
 
-# O ator tenta anexar um comprovante a uma parcela de conta a pagar removida
+# 1 - O ator tenta anexar um comprovante a uma parcela de conta a pagar removida
 # e depois a uma cancelada.
 
-# O sistema não permite o envio nos dois casos. [RN1]
+# 2 - O sistema não permite o envio nos dois casos. [RN1]
 
 
 # ---------------------------------------------------------------
 # 🟠 [A5] - ARQUIVO INVÁLIDO
 
-# O ator tenta enviar sem arquivo, sem nome, com formato .docx e com um
+# 1 - O ator tenta enviar sem arquivo, sem nome, com formato .docx e com um
 # arquivo de 6 MB.
 
-# O sistema rejeita cada tentativa com mensagem de erro e não registra o
+# 2 - O sistema rejeita cada tentativa com mensagem de erro e não registra o
 # comprovante. [RN5]
 
 
 # ---------------------------------------------------------------
 # 🟠 [A6] - ANEXAR SEM OBSERVAÇÕES
 
-# O ator deixa as observações vazias.
+# 1 - O ator deixa as observações vazias.
 
-# O sistema registra o comprovante normalmente. [RN5]
+# 2 - O sistema registra o comprovante normalmente. [RN5]
 
 
 # ---------------------------------------------------------------
 # 🟠 [A7] - COMPROVANTE DO TESOUREIRO NÃO ENTRA NA FILA DE VALIDAÇÃO
 
-# O ator acessa a fila de comprovantes pendentes de validação.
+# 1 - O ator executa o [FP]
 
-# O sistema não exibe o comprovante da despesa, pois ele nasce "Aprovado" e
+# 2 - O ator acessa a página de comprovantes e verifica a fila de comprovantes pendentes de validação.
+
+# 3 - O sistema não exibe o comprovante da despesa, pois ele nasce "Aprovado" e
 # não há segunda análise. [RN2]
 
 

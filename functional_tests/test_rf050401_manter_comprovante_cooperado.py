@@ -20,125 +20,132 @@ Autor: Bianca Rodrigues Bandeira
 # da mensalidade "Mensalidade novembro/2026" com status "Aberta",
 # não paga e não removida. O pagamento é feito fora da plataforma.
 
-# O ator acessa a sua conta referente a mensalidade, seleciona a parcela e
+# 1 - O ator acessa a sua conta referente a mensalidade, seleciona a parcela e
 # escolhe a opção de anexar comprovante.
 
-# O sistema exibe o formulário com os campos:
-# - Parcela (já identificada)
-# - Arquivo (obrigatório)
-# - Nome do arquivo (obrigatório)
-# - Observações (opcional)
-# - Opção "Salvar"
+# 2 - O sistema exibe o formulário com os campos:
+    # - Parcela (já identificada)
+    # - Arquivo (obrigatório)
+    # - Nome do arquivo (obrigatório)
+    # - Observações (opcional)
+    # - Opção "Salvar"
 
-# O ator seleciona o arquivo "comprovante_novembro.pdf", informa o nome
+# 3 - O ator seleciona o arquivo "comprovante_novembro.pdf", informa o nome
 # "Comprovante de novembro" e a observação "Pagamento via Pix" e seleciona
-# "Salvar". [A1] [A2] [A3]
+# "Salvar". [A4] [A5]
 
-# O sistema valida os dados e registra o comprovante com o status
+# 4 - O sistema valida os dados e registra o comprovante com o status
 # "Em análise". [RN1] [RN3]
 
-# O sistema mantém a parcela com o status "Aberta" e exibe uma mensagem de
+# 5 - O sistema mantém a parcela com o status "Aberta" e exibe uma mensagem de
 # sucesso. [RN3]
 
 # ---------------------------------------------------------------
 # 🟠 [A1] - CONSULTAR 
-# O ator acessa a conta e visualiza a listagem do[s] seu[s] comprovante[s].
 
-# O sistema exibe o comprovante com o nome, a parcela e o status "Em análise".
+# 1 - O ator acessa a página de contas.
 
-# O ator abre o comprovante.
+# 2 - O sistema exibe a listagem das contas vinculadas ao cooperado, apresentando suas respectivas parcelas, 
+# quando houver, e os comprovantes associados a cada parcela, quando existirem.
 
-# O sistema exibe o arquivo "comprovante_novembro.pdf".
+# 3 - O ator localiza a conta "Mensalidade novembro/2026" e identifica a parcela 1 
+# e o comprovante "Comprovante de novembro".
+
+# 4 - O sistema apresenta os dados do comprovante, incluindo nome, data de envio e status "Em análise".
+
+# 5 - O ator seleciona o comprovante para visualizá-lo.
+
+# 6 - O sistema exibe o arquivo "comprovante_novembro.pdf".
 
 # ---------------------------------------------------------------
 # 🟠 [A2] - EDITAR
-# O ator seleciona o comprovante (status "Em análise") e escolhe a opção de
+
+# 1 - O ator consulta o comprovante (status "Em análise") [A1] e escolhe a opção de
 # editar. [RN5]
 
-# O sistema exibe os campos preenchidos com os dados atuais.
+# 2 - O sistema exibe o formulário preenchido com os dados atuais do comprovante.
 
-# O ator troca o arquivo por "comprovante_novembro_v2.png", altera o nome para
+# 3 - O ator troca o arquivo por "comprovante_novembro_v2.png", altera o nome para
 # "Comprovante de novembro (corrigido)" e a observação para
 # "Segunda via do Pix" e seleciona "Salvar".
 
-# O sistema valida os dados e salva a alteração, mantendo o status "Em análise".
+# 4 - O sistema valida os dados, salva as alterações e mantém o status do comprovante como "Em análise".
 
-# O ator consulta novamente o comprovante e verifica que o arquivo, o nome e
+# 5 - O ator consulta novamente o comprovante e verifica que o arquivo, o nome e
 # as observações são os novos.
 
 # ---------------------------------------------------------------
 # 🟠 [A3] - REMOVER 
-# O ator seleciona o comprovante (status "Em análise") e escolhe a opção de
+
+# 1 - O ator consulta o comprovante (status "Em análise") [A1] e escolhe a opção de
 # remover.
 
-# O sistema pede a confirmação da remoção.
+# 2 - O sistema pede a confirmação da remoção.
 
-# O ator confirma.
+# 3 - O ator confirma.
 
-# O sistema remove logicamente o comprovante. [RN6]
+# 4 - O sistema remove logicamente o comprovante. [RN6]
 
-# O ator acessa a listagem do[s] seu[s] comprovante[s] e verifica que o comprovante
+# 5 - O ator acessa a listagem do[s] seu[s] comprovante[s] e verifica que o comprovante
 # removido não aparece.
 
-# O ator verifica que a parcela continua com o status "Aberta".
-
+# 6 - O ator verifica que a parcela continua com o status "Aberta".
 
 # ---------------------------------------------------------------
 # 🟠 [A4] - ANEXAR SEM OBSERVAÇÕES
 
-# O ator preenche somente arquivo e nome, deixando as observações vazias.
+# 1 - O ator preenche somente arquivo e nome, deixando as observações vazias.
 
-# O sistema registra o comprovante normalmente, com o status "Em análise".
+# 2 - O sistema registra o comprovante normalmente, com o status "Em análise".
 # [RN1]
 
 
 # ---------------------------------------------------------------
 # 🟠 [A5] - ANEXAR EM PARCELA ATRASADA
 
-# O ator seleciona uma parcela de mensalidade com o status "Atrasada".
+# 1 - O ator seleciona uma parcela de mensalidade com o status "Atrasada".
 
-# O sistema registra o comprovante com o status "Em análise" e a parcela
+# 2 - O sistema registra o comprovante com o status "Em análise" e a parcela
 # continua "Atrasada" até a validação do tesoureiro. [RN2] [RN3]
-
 
 # ---------------------------------------------------------------
 # 🟠 [A6] - NOVO ENVIO APÓS REMOÇÃO
 
-# Depois de remover o comprovante (FP), o ator pode anexar um novo comprovante à
+# 1 - Depois de remover o comprovante [A3], o ator pode anexar um novo comprovante à
 # mesma parcela.
 
-# O sistema registra o novo comprovante com o status "Em análise". [RN4]
+# 2 - O sistema registra o novo comprovante com o status "Em análise". [RN4]
 
 
 # ---------------------------------------------------------------
 # 🟠 [A7] - ALTERAR OU REMOVER COMPROVANTE APROVADO
 
-# O ator seleciona um comprovante com o status "Aprovado" e tenta editá-lo
+# 1 - O ator seleciona um comprovante com o status "Aprovado" e tenta editá-lo
 # ou removê-lo.
 
-# O sistema não permite a alteração nem a remoção e mantém o comprovante
+# 2 - O sistema não permite a alteração nem a remoção e mantém o comprovante
 # inalterado. [RN5] [RN6]
 
 
 # ---------------------------------------------------------------
 # 🟠 [A8] - ALTERAR OU REMOVER COMPROVANTE REJEITADO
 
-# O ator seleciona um comprovante com o status "Rejeitado" e tenta editá-lo
+# 1 - O ator seleciona um comprovante com o status "Rejeitado" e tenta editá-lo
 # ou removê-lo.
 
-# O sistema não permite a alteração nem a remoção. [RN5] [RN6]
+# 2 - O sistema não permite a alteração nem a remoção. [RN5] [RN6]
 
-# O ator anexa um novo comprovante à mesma parcela.
+# 3 - O ator anexa um novo comprovante à mesma parcela.
 
-# O sistema registra o novo comprovante com o status "Em análise". [RN7]
+# 4 - O sistema registra o novo comprovante com o status "Em análise". [RN7]
 
 
 # ---------------------------------------------------------------
 # 🟠 [A9] - REMOVER COMPROVANTE QUE SUSTENTA PARCELA PAGA
 
-# O ator tenta remover o comprovante de uma parcela com status "Paga".
+# 1 - O ator tenta remover o comprovante de uma parcela com status "Paga".
 
-# O sistema não permite a remoção e mantém o comprovante inalterado. [RN8] 
+# 2 - O sistema não permite a remoção e mantém o comprovante inalterado. [RN8] 
 
 
 # ---------------------------------------------------------------
