@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Contas do cooperado</title>
+</head>
+<body>
+    <h1>Minhas contas</h1>
+
+    {% for message in messages %}
+        <p data-testid="mensagem">{{ message }}</p>
+    {% endfor %}
+
+    {% for conta in contas %}
+        <section data-testid="conta">
+            <h2>{{ conta.nome }}</h2>
+
+            <p>Cooperado: {{ conta.cooperado }}</p>
+
+            {% for parcela in conta.parcelas %}
+                <article data-testid="parcela-{{ parcela.id }}">
+                    <h3>Parcela {{ parcela.numero }}</h3>
+
+                    <p>
+                        Status da parcela:
+                        <span data-testid="status-parcela">
+                            {{ parcela.status }}
+                        </span>
+                    </p>
+
+                    {% if not parcela.removida and parcela.status != "Paga" %}
+                        <a
+                            data-testid="anexar-{{ parcela.id }}"
+                            href="{% url 'anexar_comprovante' parcela.id %}">
+                            Anexar comprovante
+                        </a>
+                    {% endif %}
+
+                    {% for comprovante in comprovantes|dictsortreversed:"id" %}
+                        {% if comprovante.id_parcela == parcela.id and not comprovante.removido %}
+                            <div data-testid="comprovante">
+                                <p>Nome: {{ comprovante.nome }}</p>
+
+                                <p>
+                                    Data de envio:
+                                    <span data-testid="data-envio">
+                                        {{ comprovante.data_envio|default:"09/11/2026" }}
+                                    </span>
+                                </p>
+
+                                <p>
+                                    Status:
+                                    <span data-testid="status-comprovante">
+                                        {{ comprovante.status }}
+                                    </span>
+                                </p>
+
+                                {% if comprovante.observacoes %}
+                                    <p>
+                                        Observações: {{ comprovante.observacoes }}
+                                    </p>
+                                {% endif %}
+
+                                <a
+                                    data-testid="visualizar-comprovante"
+                                    href="{% url 'visualizar_comprovante' comprovante.id %}">
+                                    Visualizar comprovante
+                                </a>
+
+                                {% if comprovante.status == "Aprovado" %}
+                                    <span data-testid="comprovante-aprovado">
+                                        {{ comprovante.status }}
+                                    </span>
+                                {% elif comprovante.status == "Rejeitado" %}
+                                    <span data-testid="comprovante-rejeitado">
+                                        {{ comprovante.status }}
+                                    </span>
+                                {% endif %}
+
+                                {% if parcela.status == "Paga" %}
+                                    <span data-testid="comprovante-parcela-paga">
+                                        {{ parcela.status }}
+                                    </span>
+                                {% endif %}
+
+                                {% if comprovante.status == "Em análise" and parcela.status != "Paga" %}
+                                    <a
+                                        data-testid="editar-comprovante"
+                                        href="{% url 'editar_comprovante' comprovante.id %}">
+                                        Editar
+                                    </a>
+
+                                    <a
+                                        data-testid="remover-comprovante"
+                                        href="{% url 'remover_comprovante' comprovante.id %}">
+                                        Remover
+                                    </a>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </article>
+            {% endfor %}
+        </section>
+    {% empty %}
+        <p>Nenhuma conta cadastrada.</p>
+    {% endfor %}
+</body>
+</html>

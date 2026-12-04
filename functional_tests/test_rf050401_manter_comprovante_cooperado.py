@@ -45,39 +45,20 @@ class TestManterComprovante:
             )
         )
 
-    def criar_pdf_temporario(tmp_path):
-            nome_arquivo = fake.file_name(extension="pdf")
-            caminho_pdf = tmp_path / nome_arquivo
-    
-            # Conteúdo mínimo de um PDF
-            conteudo_pdf = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF"
-    
-            caminho_pdf.write_bytes(conteudo_pdf)
-    
-            return str(caminho_pdf)
-    
-    def test_anexar_comprovante(self, tmp_path):
-        caminho_pdf = criar_pdf_temporario(tmp_path)
+    def criar_pdf_temporario(self, tmp_path):
+        nome_arquivo = self.fake.file_name(extension="pdf")
+        caminho_pdf = tmp_path / nome_arquivo
 
-        self.driver.get(
-            "http://127.0.0.1:8000/parcelas/1/anexar/"
-        )
+        conteudo_pdf = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF"
+        caminho_pdf.write_bytes(conteudo_pdf)
 
-        self.driver.find_element(
-            By.NAME, "arquivo"
-        ).send_keys(caminho_pdf)
+        return str(caminho_pdf)
 
-        self.driver.find_element(
-            By.NAME, "nome"
-        ).send_keys("Comprovante de novembro")
-
-        self.driver.find_element(
-            By.NAME, "observacoes"
-        ).send_keys("Pagamento via Pix")
-
-        self.driver.find_element(
-            By.TAG_NAME, "button"
-        ).click()
+    def preencher_comprovante(self, caminho_arquivo, nome_arquivo, observacoes=""):
+        self.driver.find_element(By.NAME, "arquivo").send_keys(caminho_arquivo)
+        self.driver.find_element(By.NAME, "nome_arquivo").send_keys(nome_arquivo)
+        if observacoes:
+            self.driver.find_element(By.NAME, "observacoes").send_keys(observacoes)
 
     def salvar_comprovante(self):
         self.driver.find_element(
