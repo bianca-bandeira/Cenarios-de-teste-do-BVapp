@@ -7,7 +7,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-
+fake = Faker()
 class TestManterComprovante:
 
 # ---------------------------------------------------------------
@@ -25,9 +25,9 @@ class TestManterComprovante:
     def teardown_method(self):
         self.driver.quit()
 
-    # ---------------------------------------------------------------
-    # MÉTODOS AUXILIARES
-    # ---------------------------------------------------------------
+# ---------------------------------------------------------------
+# MÉTODOS AUXILIARES
+# ---------------------------------------------------------------
 
     def acessar_contas(self):
         self.driver.get("http://127.0.0.1:8000/contas/")
@@ -45,19 +45,39 @@ class TestManterComprovante:
             )
         )
 
-    def preencher_comprovante(self, arquivo, nome, observacoes=""):
+    def criar_pdf_temporario(tmp_path):
+            nome_arquivo = fake.file_name(extension="pdf")
+            caminho_pdf = tmp_path / nome_arquivo
+    
+            # Conteúdo mínimo de um PDF
+            conteudo_pdf = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF"
+    
+            caminho_pdf.write_bytes(conteudo_pdf)
+    
+            return str(caminho_pdf)
+    
+    def test_anexar_comprovante(self, tmp_path):
+        caminho_pdf = criar_pdf_temporario(tmp_path)
+
+        self.driver.get(
+            "http://127.0.0.1:8000/parcelas/1/anexar/"
+        )
+
         self.driver.find_element(
             By.NAME, "arquivo"
-        ).send_keys(arquivo)
+        ).send_keys(caminho_pdf)
 
         self.driver.find_element(
-            By.NAME, "nome_arquivo"
-        ).send_keys(nome)
+            By.NAME, "nome"
+        ).send_keys("Comprovante de novembro")
 
-        if observacoes:
-            self.driver.find_element(
-                By.NAME, "observacoes"
-            ).send_keys(observacoes)
+        self.driver.find_element(
+            By.NAME, "observacoes"
+        ).send_keys("Pagamento via Pix")
+
+        self.driver.find_element(
+            By.TAG_NAME, "button"
+        ).click()
 
     def salvar_comprovante(self):
         self.driver.find_element(

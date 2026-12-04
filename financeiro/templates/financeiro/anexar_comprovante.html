@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Anexar comprovante</title>
+    {% if erro %}
+        <p style="color: red;">{{ erro }}</p>
+    {% endif %}
+
+    {% if sucesso %}
+        <p style="color: green;">{{ sucesso }}</p>
+    {% endif %}
+</head>
+<body>
+
+    <h1>Anexar comprovante de pagamento</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Arquivo do comprovante:</label>
+        <input
+            type="file"
+            name="arquivo"
+            required
+        >
+
+        <br><br>
+
+        <label>Nome do comprovante:</label>
+        <input
+            type="text"
+            name="nome"
+            required
+        >
+
+        <br><br>
+
+        <label>Observações:</label>
+        <textarea name="observacoes"></textarea>
+
+        <br><br>
+
+        <button type="submit">Salvar</button>
+    </form>
+
+</body>
+</html>

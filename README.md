@@ -1,2 +1,13 @@
 ## Mini Projeto: Especificação de Cenários de Teste - BVapp
 Este repositório contém a documentação e organização de cenários de teste referentes aos requisitos funcionais do módulo financeiro no projeto BVapp.
+
+## Comandos para rodar os testes
+Esse comando instala as dependências de desenvolvimento declaradas no projeto, incluindo o Pytest e o Faker.
+    uv sync --group dev
+
+Esse comando não executa os testes. Ele apenas verifica quais testes o Pytest encontrou.
+    uv run pytest --collect-only -v
+#### Rodar o teste
+    uv run pytest functional_tests/nome_teste.py -v -s
+-v: mostra o nome de cada teste.
+-s: permite visualizar mensagens impressas no terminal.

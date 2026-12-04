@@ -1,0 +1,43 @@
+{
+    "contas": [
+        {
+            "id": 1,
+            "nome": "Mensalidade novembro/2026",
+            "cooperado": "Carlos Mendes",
+            "parcelas": [
+                {
+                    "id": 1,
+                    "numero": 1,
+                    "valor": 300.0,
+                    "vencimento": "2026-11-10",
+                    "status": "Aberta"
+                },
+                {
+                    "id": 2,
+                    "numero": 2,
+                    "valor": 300.0,
+                    "vencimento": "2026-11-10",
+                    "status": "Atrasada"
+                },
+                {
+                    "id": 3,
+                    "numero": 3,
+                    "valor": 300.0,
+                    "vencimento": "2026-11-10",
+                    "status": "Paga"
+                }
+            ]
+        }
+    ],
+    "comprovantes": [
+        {
+            "id": 1,
+            "id_parcela": 1,
+            "arquivo": "52b6b4c524ac446db170bb4a7c19cd29_15 - OpenAPI e Swagger.pdf",
+            "nome": "comprovante",
+            "observacoes": "pagamento via pix",
+            "status": "Em análise",
+            "removido": false
+        }
+    ]
+}
