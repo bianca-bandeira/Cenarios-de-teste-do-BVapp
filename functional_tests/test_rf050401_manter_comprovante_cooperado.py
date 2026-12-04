@@ -512,8 +512,10 @@ class TestManterComprovante:
         # 1 - O ator preenche somente arquivo e nome,
         # deixando as observações vazias.
 
-        arquivo = tmp_path / "comprovante.pdf"
-        arquivo.write_bytes(b"Arquivo PDF ficticio")
+        arquivo = self.criar_pdf_temporario(
+            tmp_path,
+            "comprovante_novo.pdf"
+        )
 
         self.acessar_contas()
         self.abrir_formulario("1")
@@ -549,9 +551,10 @@ class TestManterComprovante:
 
         # 1 - O ator seleciona uma parcela de mensalidade
         # com o status "Atrasada".
-
-        arquivo = tmp_path / "comprovante_atrasado.pdf"
-        arquivo.write_bytes(b"Arquivo PDF ficticio")
+        arquivo = self.criar_pdf_temporario(
+            tmp_path,
+            "comprovante_atrasado.pdf"
+        )
 
         self.acessar_contas()
         self.abrir_formulario("2")
@@ -574,7 +577,7 @@ class TestManterComprovante:
 
         assert self.driver.find_element(
             By.CSS_SELECTOR,
-            '[data-testid="status-parcela"]'
+            '[data-testid="parcela-2"] [data-testid="status-parcela"]'
         ).text == "Atrasada"
 
 # ---------------------------------------------------------------
@@ -587,9 +590,10 @@ class TestManterComprovante:
 
         # 1 - Depois de remover o comprovante, o ator pode
         # anexar um novo comprovante à mesma parcela.
-
-        arquivo = tmp_path / "novo_comprovante.pdf"
-        arquivo.write_bytes(b"Novo arquivo PDF ficticio")
+        arquivo = self.criar_pdf_temporario(
+            tmp_path,
+            "comprovante_novo.pdf"
+        )
 
         self.acessar_contas()
         self.abrir_formulario("1")
@@ -673,8 +677,10 @@ class TestManterComprovante:
 
         # 3 - O ator anexa um novo comprovante à mesma parcela.
 
-        arquivo = tmp_path / "novo_comprovante.pdf"
-        arquivo.write_bytes(b"Novo arquivo PDF ficticio")
+        arquivo = self.criar_pdf_temporario(
+            tmp_path,
+            "comprovante_novo.pdf"
+        )
 
         self.abrir_formulario("3")
 
