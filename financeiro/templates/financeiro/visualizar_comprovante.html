@@ -1,0 +1,17 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Visualizar comprovante</title>
+</head>
+<body>
+    <h1>{{ comprovante.nome }}</h1>
+
+    <a
+        data-testid="arquivo-comprovante"
+        href="{{ url_arquivo }}">
+        {{ comprovante.arquivo }}
+    </a>
+</body>
+</html>

@@ -18,4 +18,22 @@ urlpatterns = [
         views.anexar_comprovante,
         name="anexar_comprovante"
     ),
+
+    path(
+        "comprovantes/<int:id_comprovante>/editar/",
+        views.editar_comprovante,
+        name="editar_comprovante"
+    ),
+
+    path(
+        "comprovantes/<int:id_comprovante>/remover/",
+        views.remover_comprovante,
+        name="remover_comprovante"
+    ),
+
+    path(
+        "comprovantes/<int:id_comprovante>/visualizar/",
+        views.visualizar_comprovante,
+        name="visualizar_comprovante"
+    ),
 ]

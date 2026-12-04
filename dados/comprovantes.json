@@ -29,15 +29,5 @@
             ]
         }
     ],
-    "comprovantes": [
-        {
-            "id": 1,
-            "id_parcela": 1,
-            "arquivo": "52b6b4c524ac446db170bb4a7c19cd29_15 - OpenAPI e Swagger.pdf",
-            "nome": "comprovante",
-            "observacoes": "pagamento via pix",
-            "status": "Em análise",
-            "removido": false
-        }
-    ]
+    "comprovantes": []
 }

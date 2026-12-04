@@ -1,5 +1,7 @@
 
 import pytest
+import json
+from pathlib import Path
 
 from faker import Faker
 from selenium import webdriver
@@ -14,16 +16,120 @@ class TestManterComprovante:
 # CONFIGURAÇÕES DOS TESTES
 # ---------------------------------------------------------------
 
-    def setup_method(self):
+    def setup_method(self, method):
         self.fake = Faker("pt_BR")
+        self.preparar_dados_do_cenario(method.__name__)
 
         self.driver = webdriver.Chrome()
         self.driver.maximize_window()
 
         self.wait = WebDriverWait(self.driver, 10)
 
+
+    def preparar_dados_do_cenario(self, nome_teste):
+        """Cada cenário recebe seus próprios dados iniciais no JSON."""
+
+        caminho = (
+            Path(__file__).resolve().parents[1]
+            / "dados"
+            / "comprovantes.json"
+        )
+
+        parcelas = [
+            {
+                "id": 1,
+                "numero": 1,
+                "valor": 300.0,
+                "vencimento": "2026-11-10",
+                "status": "Aberta"
+            },
+            {
+                "id": 2,
+                "numero": 2,
+                "valor": 300.0,
+                "vencimento": "2026-11-10",
+                "status": "Atrasada"
+            },
+            {
+                "id": 3,
+                "numero": 3,
+                "valor": 300.0,
+                "vencimento": "2026-11-10",
+                "status": "Aberta"
+            },
+        ]
+
+        comprovantes = []
+
+        def adicionar(id_comprovante, id_parcela, nome, status):
+            comprovantes.append({
+                "id": id_comprovante,
+                "id_parcela": id_parcela,
+                "arquivo": "comprovante_novembro.pdf",
+                "nome": nome,
+                "observacoes": "Pagamento via Pix",
+                "status": status,
+                "data_envio": "09/11/2026",
+                "removido": False,
+            })
+
+        if nome_teste in {
+            "test_a1_consultar_comprovante",
+            "test_a2_editar_comprovante",
+            "test_a3_remover_comprovante",
+        }:
+            adicionar(1, 1, "Comprovante de novembro", "Em análise")
+
+        elif nome_teste == "test_a7_impedir_alteracao_comprovante_aprovado":
+            adicionar(1, 1, "Comprovante aprovado", "Aprovado")
+
+        elif nome_teste == "test_a8_impedir_alteracao_comprovante_rejeitado":
+            adicionar(1, 3, "Comprovante rejeitado", "Rejeitado")
+
+        elif nome_teste == "test_a9_impedir_remocao_comprovante_parcela_paga":
+            parcelas[2]["status"] = "Paga"
+            adicionar(1, 3, "Comprovante da parcela paga", "Aprovado")
+
+        elif nome_teste == "baseline":
+            parcelas[2]["status"] = "Paga"
+
+        dados = {
+            "contas": [{
+                "id": 1,
+                "nome": "Mensalidade novembro/2026",
+                "cooperado": "Carlos Mendes",
+                "parcelas": parcelas,
+            }],
+            "comprovantes": comprovantes,
+        }
+
+        caminho.parent.mkdir(parents=True, exist_ok=True)
+
+        caminho.write_text(
+            json.dumps(dados, ensure_ascii=False, indent=4),
+            encoding="utf-8"
+        )
+
+        if comprovantes:
+            pasta_media = (
+                caminho.parent.parent
+                / "media"
+                / "comprovantes"
+            )
+
+            pasta_media.mkdir(parents=True, exist_ok=True)
+
+            (
+                pasta_media / "comprovante_novembro.pdf"
+            ).write_bytes(
+                b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF"
+            )
     def teardown_method(self):
-        self.driver.quit()
+        try:
+            if hasattr(self, "driver"):
+                self.driver.quit()
+        finally:
+            self.preparar_dados_do_cenario("baseline")
 
 # ---------------------------------------------------------------
 # MÉTODOS AUXILIARES
@@ -45,15 +151,43 @@ class TestManterComprovante:
             )
         )
 
-    def criar_pdf_temporario(self, tmp_path):
-        nome_arquivo = self.fake.file_name(extension="pdf")
-        caminho_pdf = tmp_path / nome_arquivo
+    def criar_arquivo_temporario(self, tmp_path, nome_arquivo=None):
+        """Cria um arquivo local de teste, sem depender de seleção manual."""
 
-        conteudo_pdf = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF"
-        caminho_pdf.write_bytes(conteudo_pdf)
+        if nome_arquivo is None:
+            nome_arquivo = self.fake.file_name(extension="pdf")
 
-        return str(caminho_pdf)
+        caminho = tmp_path / nome_arquivo
 
+        if caminho.suffix.lower() == ".pdf":
+            conteudo = (
+                b"%PDF-1.4\n"
+                b"1 0 obj<<>>endobj\n"
+                b"trailer<<>>\n"
+                b"%%EOF"
+            )
+
+        elif caminho.suffix.lower() == ".png":
+            import base64
+
+            conteudo = base64.b64decode(
+                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jXioAAAAASUVORK5CYII="
+            )
+
+        else:
+            conteudo = b"Arquivo ficticio para teste"
+
+        caminho.write_bytes(conteudo)
+
+        return str(caminho)
+
+
+    def criar_pdf_temporario(self, tmp_path, nome_arquivo=None):
+        return self.criar_arquivo_temporario(
+            tmp_path,
+            nome_arquivo
+        )
+    
     def preencher_comprovante(self, caminho_arquivo, nome_arquivo, observacoes=""):
         self.driver.find_element(By.NAME, "arquivo").send_keys(caminho_arquivo)
         self.driver.find_element(By.NAME, "nome_arquivo").send_keys(nome_arquivo)
@@ -94,8 +228,10 @@ class TestManterComprovante:
     def test_fp_anexar_comprovante(self, tmp_path):
 
         # Preparação do arquivo utilizado no teste.
-        arquivo = tmp_path / "comprovante_novembro.pdf"
-        arquivo.write_bytes(b"Arquivo PDF ficticio para teste")
+        arquivo = self.criar_pdf_temporario(
+            tmp_path,
+            "comprovante_novembro.pdf"
+        )
 
         # 1 - O ator acessa a sua conta referente à mensalidade,
         # seleciona a parcela e escolhe a opção de anexar comprovante.
@@ -231,8 +367,10 @@ class TestManterComprovante:
 
         # Pré-condição: existe um comprovante com status "Em análise".
 
-        arquivo = tmp_path / "comprovante_novembro_v2.png"
-        arquivo.write_bytes(b"Arquivo PNG ficticio para teste")
+        arquivo = self.criar_arquivo_temporario(
+            tmp_path,
+            "comprovante_novembro_v2.png"
+        )
 
         # 1 - O ator consulta o comprovante [A1]
         # e escolhe a opção de editar. [RN5]

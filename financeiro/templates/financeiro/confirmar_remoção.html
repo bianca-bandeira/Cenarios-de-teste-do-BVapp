@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmar remoção</title>
+</head>
+<body>
+    <h1>Confirmar remoção do comprovante</h1>
+
+    <p data-testid="confirmacao-remocao">
+        Deseja realmente remover "{{ comprovante.nome }}"?
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <button
+            type="submit"
+            data-testid="confirmar-remocao">
+            Confirmar remoção
+        </button>
+    </form>
+
+    <a href="{% url 'contas' %}">Cancelar</a>
+</body>
+</html>
